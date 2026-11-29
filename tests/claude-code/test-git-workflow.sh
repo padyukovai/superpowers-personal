@@ -1,0 +1,74 @@
+#!/usr/bin/env bash
+# Static regression checks for the personal git-workflow policy:
+# current branch by default, feature branch for large work, worktree only on
+# explicit request.
+
+set -euo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+REPO_ROOT="$(cd "$SCRIPT_DIR/../.." && pwd)"
+
+WORKFLOW_SKILL="$REPO_ROOT/skills/git-workflow/SKILL.md"
+FINISHING_SKILL="$REPO_ROOT/skills/finishing-a-development-branch/SKILL.md"
+EXECUTING_SKILL="$REPO_ROOT/skills/executing-plans/SKILL.md"
+SDD_SKILL="$REPO_ROOT/skills/subagent-driven-development/SKILL.md"
+PLAN_SKILL="$REPO_ROOT/skills/writing-plans/SKILL.md"
+
+failures=0
+
+assert_contains() {
+    local file="$1"
+    local pattern="$2"
+    local label="$3"
+
+    if grep -Fq "$pattern" "$file"; then
+        echo "  [PASS] $label"
+    else
+        echo "  [FAIL] $label"
+        echo "    Expected to find: $pattern"
+        echo "    In file: $file"
+        failures=$((failures + 1))
+    fi
+}
+
+assert_not_contains() {
+    local file="$1"
+    local pattern="$2"
+    local label="$3"
+
+    if grep -Fq "$pattern" "$file"; then
+        echo "  [FAIL] $label"
+        echo "    Did not expect to find: $pattern"
+        echo "    In file: $file"
+        failures=$((failures + 1))
+    else
+        echo "  [PASS] $label"
+    fi
+}
+
+echo "=== Git Workflow Policy Test ==="
+echo ""
+
+assert_contains "$WORKFLOW_SKILL" "Do not create a worktree on your own." "workflow forbids automatic worktrees"
+assert_contains "$WORKFLOW_SKILL" "Small change → current branch." "workflow allows small changes on the current branch"
+assert_contains "$WORKFLOW_SKILL" "Large change → feature branch." "workflow sends large changes to a feature branch"
+assert_contains "$WORKFLOW_SKILL" "Only when your human partner says \"worktree\"" "workflow keeps worktrees behind an explicit request"
+
+assert_not_contains "$EXECUTING_SKILL" "using-git-worktrees" "executing-plans no longer requires the worktree skill"
+assert_not_contains "$SDD_SKILL" "using-git-worktrees" "subagent-driven-development no longer requires the worktree skill"
+assert_not_contains "$PLAN_SKILL" "using-git-worktrees" "writing-plans no longer mentions the worktree skill"
+assert_not_contains "$FINISHING_SKILL" "git worktree remove" "finishing no longer cleans up worktrees"
+
+assert_contains "$EXECUTING_SKILL" "superpowers:git-workflow" "executing-plans points at git-workflow"
+assert_contains "$SDD_SKILL" "superpowers:git-workflow" "subagent-driven-development points at git-workflow"
+
+assert_not_contains "$REPO_ROOT/README.md" "using-git-worktrees" "README no longer lists the worktree skill"
+
+echo ""
+
+if [ "$failures" -gt 0 ]; then
+    echo "STATUS: FAILED ($failures failures)"
+    exit 1
+fi
+
+echo "STATUS: PASSED"

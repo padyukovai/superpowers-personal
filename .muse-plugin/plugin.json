@@ -51,8 +51,8 @@
         "path": "skills/test-driven-development/SKILL.md"
       },
       {
-        "id": "using-git-worktrees",
-        "path": "skills/using-git-worktrees/SKILL.md"
+        "id": "git-workflow",
+        "path": "skills/git-workflow/SKILL.md"
       },
       {
         "id": "using-superpowers",
