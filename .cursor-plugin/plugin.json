@@ -1,14 +1,14 @@
 {
-  "name": "superpowers",
-  "displayName": "Superpowers",
-  "description": "Core skills library: TDD, debugging, collaboration patterns, and proven techniques",
+  "name": "superpowers-personal",
+  "displayName": "Superpowers Personal",
+  "description": "Personal fork of Superpowers: TDD, debugging, collaboration patterns, and proven techniques",
   "version": "7.0.2",
   "author": {
     "name": "Jesse Vincent",
     "email": "jesse@fsck.com"
   },
-  "homepage": "https://github.com/obra/superpowers",
-  "repository": "https://github.com/obra/superpowers",
+  "homepage": "https://github.com/padyukovai/superpowers-personal",
+  "repository": "https://github.com/padyukovai/superpowers-personal",
   "license": "MIT",
   "keywords": [
     "skills",
