@@ -57,6 +57,13 @@ global config at `~/.config/opencode/opencode.jsonc`:
 bb provider-backed threads use the same OpenCode config, so they inherit the
 plugin. Restart or reload the OpenCode service after changing the config.
 
+## Personal customizations
+
+- `skills/using-git-worktrees/` was replaced by `skills/git-workflow/`.
+  Work happens in the current checkout: small changes may stay on the current
+  branch (including `main`), large changes get a feature branch, and a worktree
+  is created only when the user explicitly asks for one.
+
 ## Where to customize
 
 - `skills/using-superpowers/SKILL.md` — the bootstrap and routing rules injected
