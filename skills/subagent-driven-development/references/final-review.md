@@ -6,7 +6,7 @@ complete.
 The final whole-branch review gets a package too: run
 `bash scripts/review-package PLAN_FILE MERGE_BASE HEAD` by its absolute path,
 from the working tree you're executing in (MERGE_BASE = the commit the
-branch started from, e.g. `git merge-base main HEAD`) and include the
+branch started from, e.g. `git merge-base <Base> HEAD`) and include the
 printed path in the final review dispatch, so the final reviewer reads
 one file instead of re-deriving the branch diff with git commands. Dispatch
 on the most capable available model (see SKILL.md's Model Selection), using
@@ -26,9 +26,10 @@ from the working tree you're executing in, over the fix range,
 Adjudicate any residual findings as in the fix loop's breaker
 (references/fix-loop.md): park with rulings, or rule on the load-bearing
 ones and ledger what you decided. Only the four things that stop a running
-plan (top of SKILL.md) stop you here. There is no second fix wave —
-residual load-bearing findings surface to your human partner when
-finishing-a-development-branch presents the options.
+Plan (top of SKILL.md) stop you here. There is no second fix wave —
+residual load-bearing findings surface to your human partner in the finish
+report after `finishing-a-development-branch` merges into the base branch
+and pushes.
 
 ### Finish
 
