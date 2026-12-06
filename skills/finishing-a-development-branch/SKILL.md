@@ -1,13 +1,13 @@
 ---
 name: finishing-a-development-branch
-description: Use when implementation is complete, all tests pass, and you need to decide how to integrate the work
+description: Use when implementation is complete, all tests pass, and the work is ready to merge into its base branch and push
 ---
 
 # Finishing a Development Branch
 
 ## Overview
 
-**Core principle:** Verify tests → detect the current branch → present options → execute the choice → report.
+**Core principle:** Verify tests → detect the branch → merge the feature branch into its base branch → test the merged result → delete the feature branch → push the base branch → report.
 
 **Announce at start:** "I'm using the finishing-a-development-branch skill to complete this work."
 
@@ -15,7 +15,7 @@ description: Use when implementation is complete, all tests pass, and you need t
 
 Run the project's full test suite (`npm test` / `cargo test` / `pytest` / `go test ./...`).
 
-**If tests fail**, report the failures and stop — the menu comes after a green suite:
+**If tests fail**, report the failures and stop:
 
 ```
 Tests failing (<N> failures). Must fix before completing:
@@ -34,123 +34,69 @@ DEFAULT_BRANCH=${DEFAULT_BRANCH:-main}
 git status --short
 ```
 
-| State | Menu | Cleanup |
-|-------|------|---------|
-| Feature branch | Standard 3 options | Delete the branch after a local merge |
-| Default branch (`main`/`master`) | Commit/push, move to a branch, or keep | None |
-| Detached HEAD | Push as a new branch, or keep | None |
+| State | Default action | Cleanup |
+|-------|----------------|---------|
+| Feature branch | Merge into the base, test, delete, push | Delete after a local merge |
+| Default branch | Commit dirty work, test, push | None |
+| Detached HEAD | Stop and report unless a branch name is known | None |
 
 Do not create a worktree at this stage. If the harness already placed you in one, use it as the current checkout and finish there.
 
 ## Step 3: Determine the Base Branch
 
-Only needed on a feature branch. The base is whatever this work forked from — usually named in the plan, the conversation, or the branch's upstream. If it is not already known, ask: "This branch split from <your best guess> - is that correct?" Confirm before merging: merging into the wrong base is expensive to undo.
+Use the plan's `**Base:**` field. Default to `main`; this fork uses `personal` because `main` mirrors upstream. If there is no plan, use the repository's documented integration branch. If the base is genuinely ambiguous, stop and ask before merging: merging into the wrong base is expensive to undo.
 
-## Step 4: Present Options
+## Step 4: Integrate by Default
 
-**Feature branch — present exactly these 3 options:**
+Do not present an integration menu. The default is merge, test, delete, push.
 
-```
-Implementation complete. What would you like to do?
-
-1. Merge back to <base-branch> locally
-2. Push and create a Pull Request
-3. Keep the branch as-is (I'll handle it later)
-
-Which option?
-```
-
-**Default branch — if there are uncommitted changes, present these 3 options:**
-
-```
-Implementation complete on <branch>. What would you like to do?
-
-1. Commit and push to <branch>
-2. Move the work to a feature branch and create a Pull Request
-3. Keep the changes as-is
-
-Which option?
-```
-
-**Default branch — if the work is already committed, present these 2 options:**
-
-```
-Implementation complete on <branch>. What would you like to do?
-
-1. Push <branch>
-2. Keep it as-is
-
-Which option?
-```
-
-**Detached HEAD — present exactly these 2 options:**
-
-```
-Implementation complete. You're on a detached HEAD.
-
-1. Push as a new branch and create a Pull Request
-2. Keep as-is
-
-Which option?
-```
-
-Present the menu exactly as written. Wait for the answer; the integration decision is your human partner's.
-
-## Step 5: Execute the Choice
-
-### Merge Locally
+### Feature branch
 
 ```bash
 git switch <base-branch>
 git pull
 git merge <feature-branch>
 <test command>
-```
-
-If tests fail on the merged result: stop, leave the branch in place, and investigate — nothing has been pushed, so the merge is local and recoverable.
-
-Once the merged result is green, delete the feature branch:
-
-```bash
 git branch -d <feature-branch>
+git push origin <base-branch>
 ```
 
-### Push and Create a PR
+If the base has no upstream, continue without the pull and say so in the report.
+
+### Default branch, committed
 
 ```bash
-git push -u origin <branch>
-# From a detached HEAD, name the new branch on the remote:
-# git push origin HEAD:refs/heads/<new-branch>
-```
-
-Then create the pull/merge request against <base-branch> with the forge's tooling — its CLI if one is available, or the creation URL most forges print when you push — following the repo's PR template and conventions if present, and report the URL to your human partner.
-
-### Commit and Push on the Default Branch
-
-```bash
-git add -A
-git commit -m "<message>"
+<test command>
 git push
 ```
 
-### Move Work to a Feature Branch
+### Default branch, dirty
 
 ```bash
-git switch -c <type>/<short-name>
 git add -A
 git commit -m "<message>"
-git push -u origin <branch>
+<test command>
+git push
 ```
 
-Then create the pull request as above.
+### Detached HEAD
 
-### Keep As-Is
+Stop and report. If the plan or your human partner supplied a branch name, create it from `HEAD` and follow the feature-branch flow.
 
-Report: "Keeping <branch> as-is." Do not delete anything.
+### Failures are stops
 
-### If your human partner asks to discard the work
+- If the full suite fails before the merge, stop and report.
+- If the merge conflicts, resolve only when the intent is unambiguous from the spec and plan; otherwise stop and leave the branch in place.
+- If the suite fails on the merged result, stop, leave the branch in place, and do not push.
+- If the push is rejected, investigate; do not force-push unless your human partner explicitly asks.
 
-This path exists only as a response to an explicit request to throw the work away. Confirm first:
+### Explicit-request alternatives
+
+A pull request, keeping the branch, or discarding work happens only when your human partner explicitly asks for it. Do not offer these options.
+
+- **Pull request:** push the feature branch and create the pull/merge request with the forge's tooling, following the repository's PR template.
+- **Keep as-is:** report "Keeping `<branch>` as-is." Do not delete anything.
+- **Discard:** confirm first with the exact typed word:
 
 ```
 This will permanently delete:
@@ -160,35 +106,37 @@ This will permanently delete:
 Type 'discard' to confirm.
 ```
 
-Wait for that exact confirmation. When it arrives:
+Wait for that exact confirmation, then:
 
 ```bash
 git branch -D <branch>
 ```
 
-## Step 6: Report
+## Step 5: Report
 
-Report the final branch, the test result, and what was pushed or merged. If the work is still unmerged, say where it lives.
+Report the base branch, the test result, what was merged and pushed, and whether the feature branch was deleted. If the work is still unmerged, say where it lives.
 
 ## Quick Reference
 
-| State | Options | Branch cleanup |
-|-------|---------|----------------|
-| Feature branch | Merge locally / PR / keep | Delete after a local merge |
-| Default branch, dirty | Commit and push / move to branch / keep | None |
-| Default branch, committed | Push / keep | None |
-| Detached HEAD | Push as new branch / keep | None |
-| Discard (explicit request only) | Force-delete the branch | Yes |
+| State | Default |
+|-------|---------|
+| Feature branch | Merge into base, test, delete, push |
+| Default branch, dirty | Commit, test, push |
+| Default branch, committed | Test, push |
+| Detached HEAD | Stop and report unless a branch name is known |
+| Explicit request: PR | Push branch, create PR |
+| Explicit request: keep | Report; delete nothing |
+| Explicit request: discard | Typed `discard`, then force-delete |
 
 ## Common Rationalizations
 
 | Excuse | Reality |
 |--------|---------|
 | "Tests passed earlier this session" | Run the suite on the tree you are about to integrate. A green run only proves the tree it ran on. |
-| "They obviously want it merged" | Integration is your human partner's decision. Present the menu and wait. |
-| "They seem done with this feature — I'll offer to discard it" | The menu is complete as written. Discard happens only when your human partner asks for it in so many words. |
-| "'Yeah, get rid of it' counts as confirmation" | Only the typed word `discard` authorizes deletion. |
-| "This is a big change, so I should create a worktree now" | Worktree creation is not part of finishing. Use the current checkout. |
+| "Tests failed, but the push is harmless" | A red merged suite is never pushed. Leave the branch in place and report. |
+| "I should offer merge/PR/keep just in case" | Integration defaults to merge and push. PR, keep, and discard are explicit requests. |
+| "The plan is small, merge it on main directly" | Plan work runs on a feature branch and merges back. |
+| "The base is obviously main" | Use the plan's `**Base:**`. This fork uses `personal`; a wrong base is expensive to undo. |
 | "The branch is merged, so I can also clean up a worktree" | Leave worktrees alone. The harness owns them. |
-| "The base branch is obviously main" | Confirm the fork point or ask. Merging into the wrong base is expensive to undo. |
-| "The push was rejected — force-push will fix it" | A rejected push means the remote moved. Investigate; force-push only on your human partner's explicit request. |
+| "The push was rejected — force-push will fix it" | A rejected push means the remote moved. Investigate; force-push only on an explicit request. |
+| "'Yeah, get rid of it' counts as confirmation" | Only the typed word `discard` authorizes deletion. |
