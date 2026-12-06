@@ -36,19 +36,21 @@ git status --short
 
 | State | Default action | Cleanup |
 |-------|----------------|---------|
-| Feature branch | Merge into the base, test, delete, push | Delete after a local merge |
-| Default branch | Commit dirty work, test, push | None |
+| Integration branch (`BRANCH` == base) | Commit dirty work, test, push | None; never merge or delete this branch |
+| Feature branch (`BRANCH` != base) | Merge into the base, test, delete, push | Delete after a local merge |
 | Detached HEAD | Create the named branch, then feature-branch flow; otherwise stop and report | None |
 
 Do not create a worktree at this stage. If the harness already placed you in one, use it as the current checkout and finish there.
 
 ## Step 3: Determine the Base Branch
 
-Use the plan's `**Base:**` field. Default to `main`; this fork uses `personal` because `main` mirrors upstream. If there is no plan, use the repository's documented integration branch. If the base is genuinely ambiguous, stop and ask before merging: merging into the wrong base is expensive to undo.
+The base is also the integration branch. Use the plan's `**Base:**` field. Default to `main`; this fork uses `personal` because `main` mirrors upstream. If there is no plan, use the repository's documented integration branch. If the base is genuinely ambiguous, stop and ask before merging: merging into the wrong base is expensive to undo.
 
 ## Step 4: Integrate by Default
 
 Do not present an integration menu. The default is merge, test, delete, push.
+
+If `BRANCH` equals the base, use the integration-branch path: never merge it into itself and never delete it. Otherwise use the feature-branch path.
 
 ### Feature branch
 
@@ -63,7 +65,7 @@ git push origin <base-branch>
 
 If the base has no upstream, continue without the pull and say so in the report.
 
-### Default branch, committed
+### Integration branch, committed
 
 ```bash
 <test command>
@@ -72,7 +74,7 @@ git push
 
 A red suite here is a stop — do not push.
 
-### Default branch, dirty
+### Integration branch, dirty
 
 ```bash
 git add -A
@@ -125,8 +127,8 @@ Report the base branch, the test result, what was merged and pushed, and whether
 | State | Default |
 |-------|---------|
 | Feature branch | Merge into base, test, delete, push |
-| Default branch, dirty | Commit, test, push |
-| Default branch, committed | Test, push |
+| Integration branch, dirty | Commit, test, push |
+| Integration branch, committed | Test, push |
 | Detached HEAD | Stop and report unless a branch name is known |
 | Explicit request: PR | Push branch, create PR |
 | Explicit request: keep | Report; delete nothing |
