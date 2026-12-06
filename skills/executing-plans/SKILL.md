@@ -9,10 +9,8 @@ Execute the plan yourself, task by task, in this session: no implementer
 subagent per task, no reviewer per task. A fresh reviewer checks each
 stage, and a final review covers the whole branch.
 
-**Why native:** Subagent-driven development pays for a fresh implementer
-and reviewer per task. Native execution pays for one context plus stage and
-final reviewers. The brief, the ledger, TDD, and the reviewers keep what
-the per-task seats bought.
+Why native, and when subagent-driven is the better fit:
+[references/native-vs-subagent.md](references/native-vs-subagent.md).
 
 **Core principle:** The plan already did the thinking. Execute it exactly,
 prove each step with a test you watched fail and then pass, and leave a
@@ -21,9 +19,8 @@ record that survives your own forgetting.
 **Narration:** between tool calls, narrate at most one short line — the
 ledger and the tool results carry the record.
 
-**Continuous execution:** Do not pause to check in with your human partner
-between tasks. They approved the plan to spend less, not to answer
-"should I continue?" after every task. Execute all tasks from the plan
+**Continuous execution:** Do not pause between tasks. They approved the
+plan to spend less, not to answer "should I continue?" Execute all tasks
 without stopping.
 
 **Rulings, not stalls.** Conflicts, ambiguities, plan defects — decide them.
@@ -34,10 +31,10 @@ going. Deviating from the plan without a ledgered ruling is a decision made
 in secret.
 
 Four things stop you, and only these: an irreversible or destructive
-operation; a security-sensitive action; a push to a shared branch other than
-the approved final merge to the plan's base branch, a deployment, or a
-publish; and a plan so broken that every path forward is a guess. For those,
-stop and ask.
+operation; a security-sensitive action; an unexpected merge or push, a push
+to a shared branch other than the approved final push of the plan's base
+branch, a deployment, or a publish; and a plan so broken that every path
+forward is a guess. For those, stop and ask.
 
 ## When to Use
 
@@ -48,17 +45,6 @@ stop and ask.
   the plan here.
 - Tasks are mostly independent — the same precondition as
   superpowers:subagent-driven-development.
-
-A fully specified plan makes native execution transcription plus testing;
-it runs well on a mid-tier session model. The stage and final reviews are
-where the most capable model earns its cost. Tell your human partner so at
-handoff.
-
-Use superpowers:subagent-driven-development only when your human partner
-explicitly asks for a review gate on every task, or when the plan is long
-enough that its later tasks would run on a compacted context. Native
-execution over a long plan still works — the ledger is what makes it
-recoverable — but the last tasks get the least of you.
 
 ## The Process
 
@@ -112,12 +98,14 @@ digraph process {
 ## Setup
 
 Work in the current checkout on the plan's `**Branch:**`, cut from its
-`**Base:**`. If you are not on that branch, create or switch to it before
-Task 1. If you are already on that branch or a harness worktree, stay there.
-Do not create a git worktree unless your human partner explicitly asks for
-one.
+`**Base:**`. If the plan has no `**Base:**`, default to `main`; this fork
+uses `personal`; otherwise use the repository's documented integration
+branch. Ledger the default. If you are not on the branch, create or switch
+to it before Task 1. If you are already on that branch or a harness
+worktree, stay there. Do not create a git worktree unless your human partner
+explicitly asks for one.
 
-Conversation memory does not survive compaction. An inline executor that
+Conversation memory does not survive compaction. A native executor that
 loses its place re-implements tasks whose commits already exist — the same
 failure as a controller re-dispatching them, paid for in your own context.
 Track progress in a ledger file, not only in todos. Harness todos are a
@@ -243,7 +231,8 @@ if they pass — appends the completion line to the ledger:
 
 A failing run records nothing; the task is not complete. When it records,
 mark the todo complete. At the last task in a stage, run the Stage Review
-below, record the stage completion line, then start the next stage.
+below, record `Stage <K>: complete (commits <base7>..<head7>, review clean)`
+or `..., review clean; <N> ruled nonblocking`, then start the next stage.
 Otherwise take the next task.
 
 ## Stage Review
@@ -257,7 +246,9 @@ a duplicate.
 
 ## Final Review
 
-The final review covers the whole branch across all stages. Run
+The final review covers the whole branch across all stages. If the plan has
+one stage, the stage review already covered the whole branch: skip only the
+dispatch, still re-grade in that review and run the single fix pass. Run
 `../subagent-driven-development/scripts/review-package PLAN_FILE MERGE_BASE HEAD`
 by its absolute path, from the working tree you're executing in (MERGE_BASE = the commit the branch started from, e.g.
 `git merge-base <Base> HEAD`) and review from the file it prints.
@@ -322,8 +313,9 @@ line under "Deferred minors". Both lists are exhaustive. Your final
 message is the only place the decisions you took on your human partner's
 behalf — and the findings you chose not to act on — reach them.
 
-When the final review is clean and its fixes are committed, delete this
-plan's workspace directory — the git history is the record now. Sibling
+When the final review is clean and its fixes are committed — or when the
+one-stage stage review is clean and its fixes are committed — delete this
+plan's workspace directory: the git history is the record now. Sibling
 directories belong to other plans; leave them alone.
 
 Use superpowers:finishing-a-development-branch.

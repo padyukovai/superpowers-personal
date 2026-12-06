@@ -14,7 +14,9 @@ Run
 by its absolute path, from the working tree you are executing in. It prints
 the package file it wrote. `STAGE_BASE` is the commit recorded as
 `Stage <K> BASE` in the ledger; stage 1 uses
-`git merge-base <plan Base> HEAD`.
+`git merge-base <plan Base> HEAD`. If the plan has no `**Base:**`, use
+`main`; this fork uses `personal`; otherwise use the repository's documented
+integration branch.
 
 ## 2. Dispatch the reviewer
 
@@ -46,20 +48,22 @@ by whether the plan names the trigger.
   Do not enter the fix pass.
 - **Declined to judge:** rule on each line and ledger
   `Stage <K>: Ruling: <behavior> — <why it stands or is a finding> — <cost if wrong>`.
+  It appears in Finish's rulings list.
 
 A finding you decide not to fix is a ruling, not a silent discard. There is
-no second fix pass for the stage.
+no second fix pass and no cap: one fix pass, then every remaining
+Critical/Important finding must be a ledgered ruling.
 
 ## 4. Record the stage
 
-After a clean review, or after every open Critical/Important finding is
-fixed or parked with a ruling at the cap, append:
+After a clean review, or after the fix pass with every remaining
+Critical/Important finding ruled, append:
 
 `Stage <K>: complete (commits <base7>..<head7>, review clean)`
 
 or
 
-`Stage <K>: complete (commits <base7>..<head7>, <K> parked)`
+`Stage <K>: complete (commits <base7>..<head7>, review clean; <N> ruled nonblocking)`
 
 Then start the next stage by recording its BASE. Do not pause between
 stages.
