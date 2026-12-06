@@ -60,9 +60,32 @@ plugin. Restart or reload the OpenCode service after changing the config.
 ## Personal customizations
 
 - `skills/using-git-worktrees/` was replaced by `skills/git-workflow/`.
-  Work happens in the current checkout: small changes may stay on the current
-  branch (including `main`), large changes get a feature branch, and a worktree
-  is created only when the user explicitly asks for one.
+  Work happens in the current checkout: plan work always gets a feature
+  branch, small ad-hoc changes may stay on the current branch (including
+  `main`), and a worktree is created only when the user explicitly asks for
+  one.
+
+## Personal workflow
+
+Feature work follows this default:
+
+1. Brainstorming keeps its questions and approach selection.
+2. The agent writes the design doc and the implementation plan in one pass.
+3. The agent presents a short combined summary and asks for one approval or
+   correction covering both documents.
+4. After approval, compact the chat. The agent gives one start line and waits.
+5. Execution is native (`executing-plans`) on a feature branch, using the
+   plan's `Branch`, `Base`, and `Stages`.
+6. A fresh subagent reviews each stage; Critical/Important findings get one
+   fix pass, and Minor findings go to the ledger.
+7. The final whole-branch review runs, then
+   `finishing-a-development-branch` merges into the base branch, tests the
+   merged result, deletes the feature branch, and pushes the base branch.
+8. `subagent-driven-development` is available only on explicit request.
+
+The default base is `main`. In this fork the base is `personal`, because
+`main` mirrors upstream. A pull request, keeping a branch, or discarding work
+happen only on explicit request.
 
 ## Where to customize
 
