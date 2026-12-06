@@ -1,6 +1,6 @@
 ---
 name: subagent-driven-development
-description: Use when executing implementation plans with independent tasks in the current session
+description: Use only when the human partner explicitly asks for per-task subagent review of an implementation plan; otherwise use executing-plans for the default native flow
 ---
 
 # Subagent-Driven Development
@@ -36,25 +36,22 @@ stop and ask.
 digraph when_to_use {
     "Have implementation plan?" [shape=diamond];
     "Tasks mostly independent?" [shape=diamond];
-    "Partner chose inline, or no subagent tool?" [shape=diamond];
+    "Partner explicitly asked for per-task subagent review?" [shape=diamond];
     "subagent-driven-development" [shape=box];
     "executing-plans" [shape=box];
     "Manual execution or brainstorm first" [shape=box];
 
     "Have implementation plan?" -> "Tasks mostly independent?" [label="yes"];
     "Have implementation plan?" -> "Manual execution or brainstorm first" [label="no"];
-    "Tasks mostly independent?" -> "Partner chose inline, or no subagent tool?" [label="yes"];
+    "Tasks mostly independent?" -> "Partner explicitly asked for per-task subagent review?" [label="yes"];
     "Tasks mostly independent?" -> "Manual execution or brainstorm first" [label="no - tightly coupled"];
-    "Partner chose inline, or no subagent tool?" -> "executing-plans" [label="yes"];
-    "Partner chose inline, or no subagent tool?" -> "subagent-driven-development" [label="no"];
+    "Partner explicitly asked for per-task subagent review?" -> "subagent-driven-development" [label="yes"];
+    "Partner explicitly asked for per-task subagent review?" -> "executing-plans" [label="no"];
 }
 ```
 
-**vs. Executing Plans (inline):**
-- Fresh subagent per task (no context pollution) instead of one context doing every task
-- Review after each task (spec compliance + code quality) instead of only at the end
-- Costs a fresh context per task and per review; inline costs one context plus one final reviewer
-- Both run in this session, share the same plan workspace and ledger, and never pause between tasks
+**vs. Executing Plans:** see
+[references/vs-executing-plans.md](references/vs-executing-plans.md).
 
 ## The Process
 
@@ -100,10 +97,11 @@ digraph process {
 
 ## Setup
 
-Work in the current checkout. Use superpowers:git-workflow to decide whether
-this plan is small enough for the current branch (including main) or needs a
-feature branch. Do not create a git worktree unless your human partner
-explicitly asks for one; if the harness already placed you in one, stay there.
+Work in the current checkout on the plan's `**Branch:**`, cut from its
+`**Base:**`. If the plan has no `**Base:**`, default to `main`; this fork uses
+`personal`; otherwise use the repository's documented integration branch. Do
+not create a git worktree unless your human partner explicitly asks for one;
+if the harness already placed you in one, stay there.
 
 Conversation memory does not survive compaction. In real sessions,
 controllers that lost their place have re-dispatched entire completed task
