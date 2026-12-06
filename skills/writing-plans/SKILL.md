@@ -61,7 +61,7 @@ Stage boundaries are part of the plan so they survive compaction.
 ```markdown
 # [Feature Name] Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans (default) to implement this plan task-by-task. Use superpowers:subagent-driven-development only if the operator explicitly asks for per-task subagent review. Steps use checkbox (`- [ ]`) syntax for tracking.
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans (default) to implement this plan task-by-task. Use superpowers:subagent-driven-development only if the human partner explicitly asks for per-task subagent review. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** [One sentence describing what this builds]
 
@@ -72,7 +72,7 @@ Stage boundaries are part of the plan so they survive compaction.
 **Spec:** [path to the spec/design doc this plan implements — the plan
 argues from the spec, so the spec travels with it; executors read both]
 
-**Branch:** `<type>/<short-name>` — the feature branch this plan runs on.
+**Branch:** `<type>/<short-name>` (e.g. `feature/...`, `fix/...`) — the feature branch this plan runs on.
 
 **Base:** `<base-branch>` — the branch this feature branch forks from and
 merges back into. Default `main`; use the repository's integration branch
@@ -198,35 +198,43 @@ If you find issues, fix them inline. No need to re-review — just fix and move 
 
 ## Review and Handoff
 
-After saving and self-reviewing the plan, present the combined summary
-described in the brainstorming skill if it has not already been presented:
+When brainstorming invokes this skill as part of the combined package, stop
+after saving and self-reviewing the plan and return control. Brainstorming
+presents the combined summary and gives the start line; do not present them
+again here.
 
-- paths to both documents
+When this skill is invoked directly (a supplied spec or requirements, with
+no brainstorming), present the combined summary described in the
+brainstorming skill:
+
+- paths to the plan and the design (or the supplied spec)
 - the feature branch and its base branch
 - the stages and what each one delivers
 - the key implementation decisions
 - the risks or things to watch
 
-Get one approval or correction covering both documents. When there is no
-design document, treat the supplied spec or requirements as the design and
-present a plan + spec summary; with neither, send the work back to
-brainstorming.
+Get one approval or correction covering the plan and its design/spec.
+Corrections go into the plan and the design/spec and count as approval,
+unless the human partner asks to review again. A correction that changes
+the approach returns the work to brainstorming. With neither a design nor
+a supplied spec, send the work back to brainstorming.
 
 Native (`executing-plans`) is the default; do not ask which method to use.
-Use subagent-driven development only when the operator explicitly asks for
-per-task subagent review. If the operator already supplied an execution
-method, honor it.
+Use subagent-driven development only when the human partner explicitly asks
+for per-task subagent review. If they already supplied an execution method,
+honor it.
 
-After approval, give exactly one start line:
+After approval, tell the human partner to compact the chat, then give
+exactly one start line:
 
 ```
 Start implementation of `<plan path>` on branch `<branch>`.
 ```
 
-Then wait. Do not start implementation before the operator compacts and
-sends that line.
+Then wait. Do not start implementation before they compact and send that
+line.
 
-**If the operator explicitly asks for subagent-driven:**
+**If the human partner explicitly asks for subagent-driven:**
 - **REQUIRED SUB-SKILL:** Use superpowers:subagent-driven-development
 
 **Otherwise:**
