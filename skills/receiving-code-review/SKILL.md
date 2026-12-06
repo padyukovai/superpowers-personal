@@ -11,6 +11,8 @@ Code review requires technical evaluation, not emotional performance.
 
 **Core principle:** Verify before implementing. Ask before assuming. Technical correctness over social comfort.
 
+**In a native plan run (`executing-plans`):** routine findings are ruled on and ledgered, not sent back as questions. Ask only when a finding changes scope or conflicts with a prior decision. The controller's one-fix-pass policy is in `executing-plans`.
+
 ## The Response Pattern
 
 ```
@@ -101,7 +103,7 @@ IF reviewer suggests "implementing properly":
 
 ```
 FOR multi-item feedback:
-  1. Clarify anything unclear FIRST
+  1. Clarify anything unclear FIRST (in a native plan run, rule and ledger unless the finding changes scope)
   2. Then implement in this order:
      - Blocking issues (breaks, security)
      - Simple fixes (typos, imports)
@@ -171,7 +173,7 @@ State the correction factually and move on.
 | Assuming reviewer is right | Check if breaks things |
 | Avoiding pushback | Technical correctness > comfort |
 | Partial implementation | Clarify all items first |
-| Can't verify, proceed anyway | State limitation, ask for direction |
+| Can't verify, proceed anyway | State the limitation; in a native plan run, rule on the smallest safe action and ledger it |
 
 ## Real Examples
 
