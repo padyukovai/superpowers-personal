@@ -29,7 +29,7 @@ git status --short
 | Situation | Action |
 |-----------|--------|
 | Work from an approved design+plan | Create a feature branch before implementation. |
-| Small ad-hoc change: one file, a small fix, docs or config, no plan | Work on the current branch, including `main`. |
+| Small ad-hoc change: one file, a small fix, docs or config, no plan | Work on the current branch. In this fork that is `personal`; `main` is read-only. |
 | Large ad-hoc change: multi-step, several files, a new subsystem, a risky refactor, no plan | Create a feature branch. |
 | Not sure which one it is | Prefer a feature branch. |
 | Your human partner explicitly asks for a worktree | Create one (see "Explicit Worktree Request"). |
@@ -71,7 +71,7 @@ Do not offer a worktree as a normal option, and do not create one because a plan
 | Situation | Action |
 |-----------|--------|
 | Plan work | Feature branch before implementation |
-| Small ad-hoc change | Current branch, including `main` |
+| Small ad-hoc change | Current branch (`personal` here; `main` is read-only) |
 | Large ad-hoc change | Feature branch |
 | Unsure | Feature branch |
 | Already in a linked worktree | Stay; do not create another |
@@ -88,4 +88,4 @@ Do not offer a worktree as a normal option, and do not create one because a plan
 | "The plan is small, so it can stay on main" | Plan work always gets a feature branch. |
 | "Main is fine for this plan" | Plan work goes on a feature branch. |
 | "The user didn't say no to a worktree" | Silence is not a request. |
-| "I'll work on main because it is faster" | Small ad-hoc changes may use main. Plan work and large changes get a branch. |
+| "I'll work on main because it is faster" | Small ad-hoc changes may use the current branch. In this fork that is `personal`; `main` is read-only. |
