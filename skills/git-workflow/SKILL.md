@@ -39,12 +39,14 @@ A branch is enough. Do not use a worktree just to get isolation from another bra
 
 ## Step 3: Create a Feature Branch
 
-Create the feature branch before implementation. Use the plan's `**Branch:**`
-field when the work came from a plan; otherwise use the repository's existing
-branch naming.
+Create the feature branch from the plan's `**Base:**` field when the work
+came from a plan; if the plan has no base, use `main` (this fork uses
+`personal`). Otherwise use the repository's documented integration branch.
+Use the plan's `**Branch:**` field for the branch name, or the repository's
+existing branch naming when there is no plan.
 
 ```bash
-git switch -c <type>/<short-name>
+git switch -c <type>/<short-name> <base-branch>
 ```
 
 Do not push or open a pull request yet.
