@@ -1,21 +1,18 @@
 ---
 name: executing-plans
-description: Use when executing an implementation plan in the current session as the implementer yourself — your human partner chose inline execution, or no subagent tool is available
+description: Use as the default executor for an approved implementation plan — implement it natively in the current session, or when no subagent tool is available
 ---
 
 # Executing Plans
 
 Execute the plan yourself, task by task, in this session: no implementer
-subagent per task, no reviewer per task. One fresh-context review of the
-whole branch at the end.
+subagent per task, no reviewer per task. A fresh reviewer checks each
+stage, and a final review covers the whole branch.
 
-**Why inline:** Subagent-driven development pays for a fresh implementer
-and a fresh reviewer on every task, each re-reading the codebase from zero.
-Inline execution pays for one context (yours) plus one reviewer at the end.
-What it gives up is a fresh context per task and a second pair of eyes per
-task. This skill keeps what those two things bought, by other means: the
-brief is the spec, the ledger is your memory, TDD is the per-task gate, and
-the final reviewer is the second pair of eyes.
+**Why native:** Subagent-driven development pays for a fresh implementer
+and reviewer per task. Native execution pays for one context plus stage and
+final reviewers. The brief, the ledger, TDD, and the reviewers keep what
+the per-task seats bought.
 
 **Core principle:** The plan already did the thinking. Execute it exactly,
 prove each step with a test you watched fail and then pass, and leave a
@@ -25,7 +22,7 @@ record that survives your own forgetting.
 ledger and the tool results carry the record.
 
 **Continuous execution:** Do not pause to check in with your human partner
-between tasks. They chose inline execution to spend less, not to answer
+between tasks. They approved the plan to spend less, not to answer
 "should I continue?" after every task. Execute all tasks from the plan
 without stopping.
 
@@ -37,31 +34,31 @@ going. Deviating from the plan without a ledgered ruling is a decision made
 in secret.
 
 Four things stop you, and only these: an irreversible or destructive
-operation; a security-sensitive action; a side effect outside this checkout
-that norms say you ask about first (a merge, a push to a shared branch, a
-publish); and a plan so broken that every path forward is a guess. For
-those, stop and ask.
+operation; a security-sensitive action; a push to a shared branch other than
+the approved final merge to the plan's base branch, a deployment, or a
+publish; and a plan so broken that every path forward is a guess. For those,
+stop and ask.
 
 ## When to Use
 
-- You have a plan from superpowers:writing-plans and your human partner
-  chose inline execution at the handoff.
+- You have an approved plan from superpowers:writing-plans; native execution
+  is the default.
 - Your harness has no subagent tool (see the per-platform references in
   `../using-superpowers/references/`). Never fabricate a dispatch; run
   the plan here.
 - Tasks are mostly independent — the same precondition as
   superpowers:subagent-driven-development.
 
-A fully specified plan makes inline execution transcription plus testing:
-it runs well on a mid-tier session model, and the one place the most
-capable model earns its cost is the final review, which this skill
-dispatches separately. Tell your human partner so when they choose inline.
+A fully specified plan makes native execution transcription plus testing;
+it runs well on a mid-tier session model. The stage and final reviews are
+where the most capable model earns its cost. Tell your human partner so at
+handoff.
 
-Prefer superpowers:subagent-driven-development when your human partner
-wants a review gate on every task, or when the plan is long enough that
-its later tasks would run on a compacted context. Inline execution over a
-long plan still works — the ledger is what makes it recoverable — but the
-last tasks get the least of you.
+Use superpowers:subagent-driven-development only when your human partner
+explicitly asks for a review gate on every task, or when the plan is long
+enough that its later tasks would run on a compacted context. Native
+execution over a long plan still works — the ledger is what makes it
+recoverable — but the last tasks get the least of you.
 
 ## The Process
 
@@ -81,13 +78,17 @@ digraph process {
     }
 
     "Setup: branch, workspace + ledger, read plan + spec, pre-flight scan" [shape=box];
-    "More tasks remain?" [shape=diamond];
+    "Read plan stages; record Stage BASE" [shape=box];
+    "More tasks in this stage?" [shape=diamond];
+    "Stage review: fresh reviewer, fix Critical/Important, ledger" [shape=box];
+    "More stages remain?" [shape=diamond];
     "Final whole-branch review (fresh reviewer if you have one)" [shape=box];
     "Re-grade, then: Critical/Important → ONE fix pass, each fix RED→GREEN + green suite; Minor → ledger" [shape=box];
     "Final review clean: delete this plan's workspace" [shape=box];
     "Use superpowers:finishing-a-development-branch" [shape=box style=filled fillcolor=lightgreen];
 
-    "Setup: branch, workspace + ledger, read plan + spec, pre-flight scan" -> "task-start: brief + BASE; read the brief";
+    "Setup: branch, workspace + ledger, read plan + spec, pre-flight scan" -> "Read plan stages; record Stage BASE";
+    "Read plan stages; record Stage BASE" -> "task-start: brief + BASE; read the brief";
     "task-start: brief + BASE; read the brief" -> "Work the steps in order: TDD, run every verification, read every output";
     "Work the steps in order: TDD, run every verification, read every output" -> "Step output matches plan's Expected?";
     "Step output matches plan's Expected?" -> "Plan wrong? Rule and ledger. Code wrong? systematic-debugging" [label="no"];
@@ -96,9 +97,12 @@ digraph process {
     "Commit as the plan's commit steps say" -> "Completion contract met?";
     "Completion contract met?" -> "Work the steps in order: TDD, run every verification, read every output" [label="no - finish the task"];
     "Completion contract met?" -> "task-done: run tests, ledger the result; mark todo complete" [label="yes"];
-    "task-done: run tests, ledger the result; mark todo complete" -> "More tasks remain?";
-    "More tasks remain?" -> "task-start: brief + BASE; read the brief" [label="yes"];
-    "More tasks remain?" -> "Final whole-branch review (fresh reviewer if you have one)" [label="no"];
+    "task-done: run tests, ledger the result; mark todo complete" -> "More tasks in this stage?";
+    "More tasks in this stage?" -> "task-start: brief + BASE; read the brief" [label="yes"];
+    "More tasks in this stage?" -> "Stage review: fresh reviewer, fix Critical/Important, ledger" [label="no"];
+    "Stage review: fresh reviewer, fix Critical/Important, ledger" -> "More stages remain?";
+    "More stages remain?" -> "Read plan stages; record Stage BASE" [label="yes - next stage"];
+    "More stages remain?" -> "Final whole-branch review (fresh reviewer if you have one)" [label="no"];
     "Final whole-branch review (fresh reviewer if you have one)" -> "Re-grade, then: Critical/Important → ONE fix pass, each fix RED→GREEN + green suite; Minor → ledger";
     "Re-grade, then: Critical/Important → ONE fix pass, each fix RED→GREEN + green suite; Minor → ledger" -> "Final review clean: delete this plan's workspace";
     "Final review clean: delete this plan's workspace" -> "Use superpowers:finishing-a-development-branch";
@@ -107,10 +111,11 @@ digraph process {
 
 ## Setup
 
-Work in the current checkout. Use superpowers:git-workflow to decide whether
-this plan is small enough for the current branch (including main) or needs a
-feature branch. Do not create a git worktree unless your human partner
-explicitly asks for one; if the harness already placed you in one, stay there.
+Work in the current checkout on the plan's `**Branch:**`, cut from its
+`**Base:**`. If you are not on that branch, create or switch to it before
+Task 1. If you are already on that branch or a harness worktree, stay there.
+Do not create a git worktree unless your human partner explicitly asks for
+one.
 
 Conversation memory does not survive compaction. An inline executor that
 loses its place re-implements tasks whose commits already exist — the same
@@ -146,6 +151,12 @@ todo per task. If the plan names a Spec, read that too: the spec is the
 authority the plan argues from, and conflicts inside the plan resolve
 against it. A plan with no reachable spec gets a ledger note saying so —
 rulings made without one are provisional.
+
+Read the plan's `## Stages`. If it has none, group tasks into stages of
+about five by coherent deliverable. Record `Stage <K> BASE <sha>` in the
+ledger when a stage starts: stage 1's base is `git merge-base <Base> HEAD`,
+and later stages use the previous stage's HEAD. Do not split a task across
+stages.
 
 **REQUIRED SUB-SKILL:** load superpowers:test-driven-development now,
 before Task 1. It governs every step of every task below; a plan whose
@@ -231,13 +242,25 @@ if they pass — appends the completion line to the ledger:
 `Task <N>: complete (commits <base7>..<head7>, tests: <command> → <result>)`
 
 A failing run records nothing; the task is not complete. When it records,
-mark the todo complete and take the next task.
+mark the todo complete. At the last task in a stage, run the Stage Review
+below, record the stage completion line, then start the next stage.
+Otherwise take the next task.
+
+## Stage Review
+
+When the last task of a stage is complete, read
+[references/stage-review.md](references/stage-review.md) and follow it
+before starting the next stage.
+
+If the plan has one stage, the stage review is the final review; do not run
+a duplicate.
 
 ## Final Review
 
-Run `../subagent-driven-development/scripts/review-package PLAN_FILE MERGE_BASE HEAD`
+The final review covers the whole branch across all stages. Run
+`../subagent-driven-development/scripts/review-package PLAN_FILE MERGE_BASE HEAD`
 by its absolute path, from the working tree you're executing in (MERGE_BASE = the commit the branch started from, e.g.
-`git merge-base main HEAD`) and review from the file it prints.
+`git merge-base <Base> HEAD`) and review from the file it prints.
 
 **With a subagent tool:** dispatch the reviewer on the most capable
 available model — the whole-branch review is a judgment task — using
@@ -249,7 +272,7 @@ tests do not exercise — the reviewer checks each deliberately), and a
 pointer to the ledger's `Ruling:` lines so it can weigh the calls you
 made. Specify the model
 explicitly; an omitted model inherits the session's, which may not be the
-most capable. This is the one fresh context the whole run buys. Do not
+most capable. This is the final fresh context the run buys. Do not
 skip it, and do not replace it with your own read of the diff.
 
 **Without a subagent tool:** read code-reviewer.md and perform that review
@@ -314,10 +337,14 @@ Use superpowers:finishing-a-development-branch.
 | "I'll run the full suite at the end instead of per step" | Per-step runs are how you learn which step broke it. The end-of-task run is the contract, not a substitute. |
 | "The plan is wrong here, I'll just do the right thing" | Do the right thing and ledger the ruling. Unledgered deviation is a decision made in secret. |
 | "I'll write the ledger lines after a few tasks" | Compaction does not wait for a convenient moment. One line per task, in the same message as the commit. |
-| "Let me check in before the next task" | They chose inline to spend less. Progress prompts spend their time instead. Only the four stops stop you. |
-| "I read my own diff carefully; the final reviewer is redundant" | Same author, same blind spots. The reviewer is the only fresh context this run buys. |
+| "Let me check in before the next task" | They approved the plan to spend less. Progress prompts spend their time instead. Only the four stops stop you. |
+| "I'll pause between stages" | The stage review is the gate, not a check-in. Continue after it. |
+| "The stage review is enough, skip the final" | The stage review covers one stage; the final covers cross-stage integration. |
+| "I'll review each task instead of each stage" | The stage is the review unit. Per-task review belongs to subagent-driven development. |
+| "I read my own diff carefully; the final reviewer is redundant" | Same author, same blind spots. The stage and final reviewers are the fresh contexts this run buys. |
 | "Tests should pass, the change was trivial" | "Should" is not evidence. The contract requires the command and its output. |
-| "Subagents are slow and expensive, I'll skip the final review too" | Inline already removed the per-task reviewers. One review of the whole branch is the floor, not the ceiling. |
+| "Subagents are slow and expensive, I'll skip the final review too" | Native already removed the per-task reviewers. Stage reviews plus one whole-branch review are the floor, not the ceiling. |
+| "The approved merge still needs a check-in" | It is part of the workflow; unexpected side effects still stop. |
 | "The reviewer said Minor, so it's Minor" | The label graded the spec's silence. Grade what the person gets. Re-grade, then gate. |
 | "The fix is obvious, no need for a failing test first" | The failing test is the only proof the finding was real and is now gone. Without it you have a diff and a hope. |
 | "I'll fix the minors too while I'm in there" | Every minor you fix is a test, a fix, and a suite run your partner did not ask for. Ledger them; your partner decides. |
