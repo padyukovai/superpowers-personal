@@ -11,7 +11,6 @@ where the most capable model earns its cost. Tell your human partner so at
 handoff.
 
 Use superpowers:subagent-driven-development only when your human partner
-explicitly asks for a review gate on every task, or when the plan is long
-enough that its later tasks would run on a compacted context. Native
-execution over a long plan still works — the ledger is what makes it
-recoverable — but the last tasks get the least of you.
+explicitly asks for a review gate on every task. Native execution over a
+long plan still works — the ledger is what makes it recoverable — but the
+last tasks get the least of you.
