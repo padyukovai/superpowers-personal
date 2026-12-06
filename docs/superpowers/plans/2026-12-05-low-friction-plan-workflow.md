@@ -183,11 +183,13 @@ Replace the execution-method menu with a section that says:
 - native (`executing-plans`) is the default; do not ask which method to use;
 - use subagent-driven development only when the operator explicitly asks for per-task subagent review;
 - if the operator already supplied an execution method, honor it;
-- after saving and self-reviewing the plan, present the combined summary described in the brainstorming skill if it has not already been presented;
+- in the brainstorming flow, stop after saving and self-reviewing the plan and return control; brainstorming presents the combined summary and the start line;
+- when invoked directly, present the combined summary described in the brainstorming skill;
 - when there is no design document, treat the supplied spec or requirements as the design and present a plan + spec summary; with neither, send the work back to brainstorming;
-- get one approval or correction covering both documents;
-- after approval, give exactly one compact start line: `Start implementation of \`<plan path>\` on branch \`<branch>\`.`;
-- do not start implementation before the operator compacts and sends that line.
+- corrections go into the plan and its design/spec and count as approval unless the human partner asks to review again; an approach-changing correction returns to brainstorming;
+- get one approval or correction covering the plan and its design/spec;
+- after approval, tell the human partner to compact the chat, then give exactly one start line: `Start implementation of \`<plan path>\` on branch \`<branch>\`.`;
+- do not start implementation before the human partner compacts and sends that line.
 
 - [ ] **Step 5: Update the worker instruction in the plan header**
 
@@ -291,7 +293,7 @@ Add stage handling to the diagram and the task loop:
 Before "Final Review", add a section that says:
 
 - generate the review package with `review-package PLAN_FILE STAGE_BASE HEAD`;
-- with a subagent tool, dispatch a fresh reviewer on a capable model using `superpowers:requesting-code-review`'s `code-reviewer.md`, with the stage goal, plan and spec paths, the plan's Review Focus, and the ledger's rulings;
+- with a subagent tool, dispatch a fresh reviewer on a capable model using `superpowers:requesting-code-review`'s `code-reviewer.md`, with the stage goal, the stage row's Review focus, the plan and spec paths, the plan's global Review Focus, and the ledger's rulings;
 - tell the reviewer to review this stage only and not re-review earlier stages;
 - re-grade findings by effect; Critical and Important get one TDD fix pass; Minor goes to the ledger;
 - without a subagent tool, perform the review yourself against the same template, ledger `Stage <K>: self-review (no subagent tool)`, and report it;

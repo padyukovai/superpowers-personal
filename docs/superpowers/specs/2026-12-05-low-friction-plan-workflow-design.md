@@ -158,8 +158,9 @@ where a reviewer can judge a coherent working increment. At the end of each
 stage the agent:
 
 1. generates a review package from the stage base to `HEAD`;
-2. dispatches a fresh reviewer subagent with the stage goal, plan and spec,
-   the Review Focus section, and the ledger's rulings;
+2. dispatches a fresh reviewer subagent with the stage goal, the stage
+   row's review focus, the plan and spec, the global Review Focus, and the
+   ledger's rulings;
 3. re-grades findings by effect;
 4. fixes Critical and Important findings in one TDD pass;
 5. records Minor findings in the ledger;
@@ -247,8 +248,13 @@ discarding work happen only when the operator explicitly asks for them.
 - Add a `## Stages` section to the plan header template.
 - Add guidance for choosing stage boundaries.
 - Replace the execution-method menu with the default-native handoff.
-- Present the combined summary when the plan is written outside the
-  brainstorming flow, and give the compact start line after approval.
+- In the brainstorming flow, stop after saving and self-reviewing the plan
+  and return control; brainstorming owns the combined summary and the start
+  line.
+- When invoked directly, present the combined summary and apply the
+  correction rule: corrections count as approval unless the operator asks to
+  review again, and an approach-changing correction returns to
+  brainstorming.
 - When no design document exists, treat the supplied spec or requirements as
   the design and present a plan + spec summary. With neither, send the work
   back to brainstorming.
