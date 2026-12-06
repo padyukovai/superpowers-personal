@@ -102,8 +102,9 @@ Work in the current checkout on the plan's `**Branch:**`, cut from its
 uses `personal`; otherwise use the repository's documented integration
 branch. Ledger the default. If you are not on the branch, create or switch
 to it before Task 1. If you are already on that branch or a harness
-worktree, stay there. Do not create a git worktree unless your human partner
-explicitly asks for one.
+worktree, stay there. The branch rule comes from superpowers:git-workflow.
+Do not create a git worktree unless your human partner explicitly asks for
+one.
 
 Conversation memory does not survive compaction. A native executor that
 loses its place re-implements tasks whose commits already exist — the same
