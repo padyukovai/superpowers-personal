@@ -40,10 +40,11 @@ Dispatch a `general-purpose` subagent, filling the template at [code-reviewer.md
 - `{HEAD_SHA}` - Ending commit
 
 **3. Act on feedback:**
-- Fix Critical issues immediately
-- Fix Important issues before proceeding
-- Note Minor issues for later
-- Push back if reviewer is wrong (with reasoning)
+
+- **In a native plan run (`executing-plans`):** the controller is the gate. Re-grade findings by effect, run ONE fix pass for Critical/Important, and ledger anything remaining as a ruling with its cost. Rulings surface at finish. Do not start a second fix pass and do not silently drop a finding.
+- **Outside a native plan run:** fix Critical issues immediately and Important issues before proceeding.
+- Note Minor issues for later.
+- Push back if the reviewer is wrong (with reasoning).
 
 ## Example
 
@@ -78,13 +79,14 @@ You: [Fix progress indicators]
 |--------|---------|
 | "I'll just review the diff myself instead of dispatching a reviewer" | You're the coordinator — reviewing the diff inline burns the context window you need to keep driving the work. Dispatch a reviewer subagent: the diff and the evaluation live in its context, and only the findings come back to you. |
 | "The reviewer needs my whole session history to understand the change" | Hand it precisely crafted context, never your session's history. That keeps the reviewer on the work product, not your thought process. |
+| "A second fix pass will converge" | In a native plan run, one fix pass plus ledgered rulings is the exit. A second pass is unrequested scope. |
 
 ## Red Flags
 
 **Never:**
 - Skip review because "it's simple"
 - Ignore Critical issues
-- Proceed with unfixed Important issues
+- Proceed with unfixed Important issues without a ledgered ruling
 - Argue with valid technical feedback
 
 **If reviewer wrong:**
