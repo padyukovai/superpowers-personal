@@ -61,9 +61,9 @@ plugin. Restart or reload the OpenCode service after changing the config.
 
 - `skills/using-git-worktrees/` was replaced by `skills/git-workflow/`.
   Work happens in the current checkout: plan work always gets a feature
-  branch, small ad-hoc changes may stay on the current branch (including
-  `main`), and a worktree is created only when the user explicitly asks for
-  one.
+  branch, small ad-hoc changes may stay on the current branch (`personal`
+  here), and `main` is never edited locally. A worktree is created only when
+  the user explicitly asks for one.
 
 ## Personal workflow
 
@@ -73,7 +73,8 @@ Feature work follows this default:
 2. The agent writes the design doc and the implementation plan in one pass.
 3. The agent presents a short combined summary and asks for one approval or
    correction covering both documents.
-4. After approval, compact the chat. The agent gives one start line and waits.
+4. After approval, the agent gives one start line and asks you to compact
+   the chat. Send that line after compacting; implementation starts then.
 5. Execution is native (`executing-plans`) on a feature branch, using the
    plan's `Branch`, `Base`, and `Stages`.
 6. A fresh subagent reviews each stage; Critical/Important findings get one

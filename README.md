@@ -39,7 +39,7 @@ It starts from the moment you fire up your coding agent. As soon as it sees that
 
 Once it's teased a spec out of the conversation, it shows it to you in chunks short enough to actually read and digest. 
 
-Your agent writes the design and an implementation plan together; the plan is clear enough for an enthusiastic junior engineer with poor taste, no judgement, no project context, and an aversion to testing to follow. It emphasizes true red/green TDD, YAGNI (You Aren't Gonna Need It), and DRY. 
+Your agent writes the design and an implementation plan together; the plan is clear enough for an enthusiastic junior engineer with poor taste, no judgement, no project context, and an aversion to testing to follow. It emphasizes true red/green TDD, YAGNI (You Aren't Gonna Need It), and DRY.
 
 Next up, once you approve the pair and compact the chat, it works through the plan natively on a feature branch, with a fresh review after each stage and a final whole-branch review before merge. It's not uncommon for your agent to work autonomously for a couple hours at a time without deviating from the plan you put together.
 
@@ -309,7 +309,7 @@ Restart any active Muse sessions after installing so the `SessionStart` hook tak
 
 1. **brainstorming** - Activates before building anything. Draws out what you actually want, and why, through questions that get you describing it. Then writes the design document and the implementation plan together and asks for one approval covering both.
 
-2. **writing-plans** - Writes the plan with its branch, base, and review stages. Breaks work into bite-sized tasks (2-5 minutes each). Every task has exact file paths, complete code, verification steps.
+2. **writing-plans** - Writes the plan with its branch, base, and review stages. Breaks work into tasks that each carry their own test cycle. Every task has exact file paths, signatures, tests, and verification steps; code appears where the plan needs it.
 
 3. **git-workflow** - Activates before implementation. Works in the current checkout: plan work gets a feature branch cut from its base, small ad-hoc changes may stay on the current branch (including main), and a worktree is created only when you explicitly ask for one.
 
