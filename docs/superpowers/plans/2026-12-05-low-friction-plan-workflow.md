@@ -285,7 +285,7 @@ Add stage handling to the diagram and the task loop:
 - after setup, read the plan's `## Stages`; if the plan has none, group tasks into stages of about five by coherent deliverable;
 - record `Stage <K> BASE <sha>` in the ledger when the stage starts (stage 1's base is `git merge-base <Base> HEAD`);
 - after the last task of a stage, run the stage review before starting the next stage;
-- after a clean or parked stage review, record `Stage <K>: complete (commits <base7>..<head7>, review clean)` or `Stage <K>: complete (commits <base7>..<head7>, <K> parked)`;
+- after a clean review, or after the single fix pass with every remaining Critical/Important finding ruled, record `Stage <K>: complete (commits <base7>..<head7>, review clean)` or `..., review clean; <N> ruled nonblocking`;
 - continue to the next stage without pausing.
 
 - [ ] **Step 4: Add the Stage Review section**
