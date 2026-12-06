@@ -7,8 +7,8 @@ the per-task seats bought.
 
 A fully specified plan makes native execution transcription plus testing;
 it runs well on a mid-tier session model. The stage and final reviews are
-where the most capable model earns its cost. Tell your human partner so at
-handoff.
+where the most capable model earns its cost. Tell your human partner so
+when you start the plan.
 
 Use superpowers:subagent-driven-development only when your human partner
 explicitly asks for a review gate on every task. Native execution over a

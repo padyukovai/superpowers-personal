@@ -16,12 +16,11 @@ Why native, and when subagent-driven is the better fit:
 prove each step with a test you watched fail and then pass, and leave a
 record that survives your own forgetting.
 
-**Narration:** between tool calls, narrate at most one short line — the
-ledger and the tool results carry the record.
+**Narration:** at most one short line between tool calls; the ledger carries
+the record.
 
-**Continuous execution:** Do not pause between tasks. They approved the
-plan to spend less, not to answer "should I continue?" Execute all tasks
-without stopping.
+**Continuous execution:** Do not pause between tasks or ask "should I
+continue?". Execute the plan.
 
 **Rulings, not stalls.** Conflicts, ambiguities, plan defects — decide them.
 The spec is the binding authority, the plan is its argument, and your
@@ -31,10 +30,11 @@ going. Deviating from the plan without a ledgered ruling is a decision made
 in secret.
 
 Four things stop you, and only these: an irreversible or destructive
-operation; a security-sensitive action; an unexpected merge or push, a push
-to a shared branch other than the approved final push of the plan's base
-branch, a deployment, or a publish; and a plan so broken that every path
-forward is a guess. For those, stop and ask.
+operation; a security-sensitive action; a failing test suite or unresolved
+merge conflict at the finish, or an unexpected merge or push, a push to a
+shared branch other than the approved final push of the plan's base branch,
+a deployment, or a publish; and a plan so broken that every path forward is
+a guess. For those, stop and ask.
 
 ## When to Use
 
@@ -68,6 +68,7 @@ digraph process {
     "More tasks in this stage?" [shape=diamond];
     "Stage review: fresh reviewer, fix Critical/Important, ledger" [shape=box];
     "More stages remain?" [shape=diamond];
+    "More than one stage?" [shape=diamond];
     "Final whole-branch review (fresh reviewer if you have one)" [shape=box];
     "Re-grade, then: Critical/Important → ONE fix pass, each fix RED→GREEN + green suite; Minor → ledger" [shape=box];
     "Final review clean: delete this plan's workspace" [shape=box];
@@ -88,7 +89,9 @@ digraph process {
     "More tasks in this stage?" -> "Stage review: fresh reviewer, fix Critical/Important, ledger" [label="no"];
     "Stage review: fresh reviewer, fix Critical/Important, ledger" -> "More stages remain?";
     "More stages remain?" -> "Read plan stages; record Stage BASE" [label="yes - next stage"];
-    "More stages remain?" -> "Final whole-branch review (fresh reviewer if you have one)" [label="no"];
+    "More stages remain?" -> "More than one stage?" [label="no"];
+    "More than one stage?" -> "Final whole-branch review (fresh reviewer if you have one)" [label="yes"];
+    "More than one stage?" -> "Final review clean: delete this plan's workspace" [label="no - stage review was final"];
     "Final whole-branch review (fresh reviewer if you have one)" -> "Re-grade, then: Critical/Important → ONE fix pass, each fix RED→GREEN + green suite; Minor → ledger";
     "Re-grade, then: Critical/Important → ONE fix pass, each fix RED→GREEN + green suite; Minor → ledger" -> "Final review clean: delete this plan's workspace";
     "Final review clean: delete this plan's workspace" -> "Use superpowers:finishing-a-development-branch";
@@ -264,8 +267,9 @@ tests do not exercise — the reviewer checks each deliberately), and a
 pointer to the ledger's `Ruling:` lines so it can weigh the calls you
 made. Specify the model
 explicitly; an omitted model inherits the session's, which may not be the
-most capable. This is the final fresh context the run buys. Do not
-skip it, and do not replace it with your own read of the diff.
+most capable. This is the final fresh context the run buys. For a
+multi-stage plan, do not skip it, and do not replace it with your own read
+of the diff.
 
 **Without a subagent tool:** read code-reviewer.md and perform that review
 yourself against the package, as a separate pass after the last task's

@@ -8,7 +8,7 @@ next stage.
 Run
 
 ```bash
-../subagent-driven-development/scripts/review-package PLAN_FILE STAGE_BASE HEAD
+../../subagent-driven-development/scripts/review-package PLAN_FILE STAGE_BASE HEAD
 ```
 
 by its absolute path, from the working tree you are executing in. It prints
