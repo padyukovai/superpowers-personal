@@ -75,8 +75,7 @@ Move the work forward, with one of these:
   choices can be named, sketch each concretely, with what it trades off
   and which you'd pick. If nothing like that is open, there's one
   sensible way: write the short design and the short plan, then present
-  the combined summary (the approach, a line on why the others don't fit,
-  the design in a few lines, and the plan's key implementation points).
+  the combined summary (see The Combined Package).
   Their approval covers both documents.
   Specs are often incomplete, so confirm before you build on one.
 - **They haven't:** one open question, in their own terms, about the
@@ -166,8 +165,8 @@ enough to picture, grounded in what the project actually does, with what
 each trades off. Recommend one and say why, then ask which way they want
 to go; if they've handed you the how, say you'll go with your pick
 instead. When there's genuinely one sensible way, say so in that
-message and explain why the others don't fit; the design comes in the
-next one. This is for how it gets built; for what they want, get them
+message and explain why the others don't fit; the design and plan come in
+the next one. This is for how it gets built; for what they want, get them
 describing first.
 
 **Show, don't tell.** Whenever seeing would help more than reading,
@@ -220,8 +219,8 @@ how big the work is in plain words. They can override it.
 | A small change | a short one: what you already covered together, written down | a short plan: a few tasks |
 | A project | the full written design (below) | the full plan, with stages |
 
-Both documents are written in the same pass. The plan uses the writing-plans
-header, including its Branch, Base, and Stages fields.
+Both documents are written in the same pass. For a project, the builder
+check on the design runs before the plan is written.
 
 Short or full, the design doc has an **Approaches** part: the two or
 three ways you considered building it, what each trades off, which one
@@ -255,10 +254,10 @@ Otherwise, pick a sensible place and say where. Your human partner's
 preferences override both.
 
 **Builder check** (for a project): dispatch a fresh subagent with
-`builder-check-prompt.md` in this directory. When you tell your human
-partner you're writing it up, say a reviewer will read it first and you
-may come back once with a few questions. Don't hand over the document
-until the check is back. Sort what the builder asks into three piles:
+`builder-check-prompt.md` in this directory. Run the check on the design
+before you write the plan. When you tell your human partner you're writing
+it up, say a reviewer will read it first. Don't hand over the package until
+the check is back. Sort what the builder asks into three piles:
 
 - **Answered already** by the conversation or the project: put the answer
   in the document.
@@ -267,11 +266,10 @@ until the check is back. Sort what the builder asks into three piles:
 - **Theirs:** only your human partner can answer it, and the answer changes
   what gets built.
 
-Bring the "theirs" pile in one message, most important first. Update the
-document with their answers, then hand it over with a short list of the
-calls you made so they can check those while reading. That's the only
-round of questions the check produces. Without a subagent tool, read the
-document as that builder yourself.
+Fold the "theirs" pile into the combined summary, most important first;
+settle the rest in the documents. The combined summary is the only question
+round the check produces. Without a subagent tool, read the document as
+that builder yourself.
 
 ## The Combined Package
 
