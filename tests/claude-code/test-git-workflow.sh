@@ -15,6 +15,8 @@ SDD_SKILL="$REPO_ROOT/skills/subagent-driven-development/SKILL.md"
 SDD_FINAL_REVIEW="$REPO_ROOT/skills/subagent-driven-development/references/final-review.md"
 BOOTSTRAP="$REPO_ROOT/skills/using-superpowers/SKILL.md"
 PLAN_SKILL="$REPO_ROOT/skills/writing-plans/SKILL.md"
+REVIEW_SKILL="$REPO_ROOT/skills/requesting-code-review/SKILL.md"
+RECEIVE_SKILL="$REPO_ROOT/skills/receiving-code-review/SKILL.md"
 
 failures=0
 
@@ -67,6 +69,10 @@ assert_not_contains "$SDD_SKILL" "Partner chose inline" "subagent-driven-develop
 assert_contains "$SDD_SKILL" "explicitly asks for per-task subagent review" "subagent-driven-development names the explicit-request trigger"
 assert_not_contains "$SDD_FINAL_REVIEW" "presents the options" "SDD final review no longer expects an integration menu"
 assert_contains "$BOOTSTRAP" "Default Workflow" "bootstrap routes feature work to the default flow"
+assert_contains "$WORKFLOW_SKILL" '`main` is read-only' "workflow keeps this fork's main read-only"
+assert_contains "$FINISHING_SKILL" "Integration branch" "finishing recognizes the integration branch"
+assert_contains "$REVIEW_SKILL" "ONE fix pass" "requesting-code-review matches the native one-fix-pass policy"
+assert_contains "$RECEIVE_SKILL" "routine findings are ruled on and ledgered" "receiving-code-review rules routine findings in a native run"
 
 assert_contains "$EXECUTING_SKILL" "superpowers:git-workflow" "executing-plans points at git-workflow"
 assert_contains "$SDD_SKILL" "superpowers:git-workflow" "subagent-driven-development points at git-workflow"

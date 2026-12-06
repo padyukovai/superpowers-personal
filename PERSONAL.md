@@ -79,7 +79,8 @@ Feature work follows this default:
    plan's `Branch`, `Base`, and `Stages`.
 6. A fresh subagent reviews each stage; Critical/Important findings get one
    fix pass, and Minor findings go to the ledger.
-7. The final whole-branch review runs, then
+7. For a multi-stage plan, the final whole-branch review runs; a one-stage
+   plan uses its stage review as the final review. Then
    `finishing-a-development-branch` merges into the base branch, tests the
    merged result, deletes the feature branch, and pushes the base branch.
 8. `subagent-driven-development` is available only on explicit request.

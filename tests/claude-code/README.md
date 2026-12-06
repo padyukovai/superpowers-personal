@@ -93,6 +93,8 @@ Tests skill content and requirements (~2 minutes):
 - Task context provision documented
 - Plan-work branch policy (feature branch)
 - Explicit-request-only routing
+- One-fix-pass review policy
+- Integration-branch finish path
 
 ### Integration Tests (use --integration flag)
 
@@ -121,7 +123,7 @@ Full workflow execution test (~10-30 minutes):
 Static regression checks for the personal branch policy:
 - Work happens in the current checkout by default
 - Plan work gets a feature branch cut from its base
-- Small ad-hoc changes may stay on the current branch, including `main`
+- Small ad-hoc changes may stay on the current branch (in this fork, `personal`; `main` is read-only)
 - Large ad-hoc changes get a feature branch
 - A worktree is created only when the user explicitly asks for one
 - Execution skills and the README no longer point at the old worktree skill
