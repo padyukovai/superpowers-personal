@@ -309,9 +309,9 @@ Restart any active Muse sessions after installing so the `SessionStart` hook tak
 
 1. **brainstorming** - Activates before building anything. Draws out what you actually want, and why, through questions that get you describing it. Then writes the design document and the implementation plan together and asks for one approval covering both.
 
-2. **git-workflow** - Activates before implementation. Works in the current checkout: plan work gets a feature branch cut from its base, small ad-hoc changes may stay on the current branch (including main), and a worktree is created only when you explicitly ask for one.
+2. **writing-plans** - Writes the plan with its branch, base, and review stages. Breaks work into bite-sized tasks (2-5 minutes each). Every task has exact file paths, complete code, verification steps.
 
-3. **writing-plans** - Writes the plan with its branch, base, and review stages. Breaks work into bite-sized tasks (2-5 minutes each). Every task has exact file paths, complete code, verification steps.
+3. **git-workflow** - Activates before implementation. Works in the current checkout: plan work gets a feature branch cut from its base, small ad-hoc changes may stay on the current branch (including main), and a worktree is created only when you explicitly ask for one.
 
 4. **executing-plans** - Activates with an approved plan. Implements every task natively in the current session and gets a fresh review after each stage plus one final whole-branch review. **subagent-driven-development** is available only when you explicitly ask for per-task subagent review.
 
