@@ -30,6 +30,13 @@ When multiple skills apply, process skills come first — they set the approach,
 - "Let's build X" → superpowers:brainstorming first, then implementation skills.
 - "Fix this bug" → superpowers:systematic-debugging first, then domain skills.
 
+## Default Workflow
+
+Feature work: brainstorming -> design + plan in one pass -> one approval ->
+compact -> native execution on a feature branch -> stage reviews -> merge
+into the plan's base branch and push. Do not offer an execution-method or
+integration menu unless the human partner asks for one.
+
 ## Red Flags
 
 These thoughts mean STOP—you're rationalizing:
