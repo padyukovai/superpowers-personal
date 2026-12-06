@@ -91,6 +91,8 @@ Tests skill content and requirements (~2 minutes):
 - Spec compliance reviewer skepticism documented
 - Review loops documented
 - Task context provision documented
+- Plan-work branch policy (feature branch)
+- Explicit-request-only routing
 
 ### Integration Tests (use --integration flag)
 

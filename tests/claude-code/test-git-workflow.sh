@@ -12,6 +12,8 @@ WORKFLOW_SKILL="$REPO_ROOT/skills/git-workflow/SKILL.md"
 FINISHING_SKILL="$REPO_ROOT/skills/finishing-a-development-branch/SKILL.md"
 EXECUTING_SKILL="$REPO_ROOT/skills/executing-plans/SKILL.md"
 SDD_SKILL="$REPO_ROOT/skills/subagent-driven-development/SKILL.md"
+SDD_FINAL_REVIEW="$REPO_ROOT/skills/subagent-driven-development/references/final-review.md"
+BOOTSTRAP="$REPO_ROOT/skills/using-superpowers/SKILL.md"
 PLAN_SKILL="$REPO_ROOT/skills/writing-plans/SKILL.md"
 
 failures=0
@@ -62,6 +64,9 @@ assert_not_contains "$PLAN_SKILL" "using-git-worktrees" "writing-plans no longer
 assert_not_contains "$FINISHING_SKILL" "git worktree remove" "finishing no longer cleans up worktrees"
 assert_not_contains "$EXECUTING_SKILL" "chose inline execution" "executing-plans no longer waits for an inline choice"
 assert_not_contains "$SDD_SKILL" "Partner chose inline" "subagent-driven-development is explicit-request only"
+assert_contains "$SDD_SKILL" "explicitly asks for per-task subagent review" "subagent-driven-development names the explicit-request trigger"
+assert_not_contains "$SDD_FINAL_REVIEW" "presents the options" "SDD final review no longer expects an integration menu"
+assert_contains "$BOOTSTRAP" "Default Workflow" "bootstrap routes feature work to the default flow"
 
 assert_contains "$EXECUTING_SKILL" "superpowers:git-workflow" "executing-plans points at git-workflow"
 assert_contains "$SDD_SKILL" "superpowers:git-workflow" "subagent-driven-development points at git-workflow"
