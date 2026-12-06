@@ -38,7 +38,7 @@ git status --short
 |-------|----------------|---------|
 | Feature branch | Merge into the base, test, delete, push | Delete after a local merge |
 | Default branch | Commit dirty work, test, push | None |
-| Detached HEAD | Stop and report unless a branch name is known | None |
+| Detached HEAD | Create the named branch, then feature-branch flow; otherwise stop and report | None |
 
 Do not create a worktree at this stage. If the harness already placed you in one, use it as the current checkout and finish there.
 
@@ -70,6 +70,8 @@ If the base has no upstream, continue without the pull and say so in the report.
 git push
 ```
 
+A red suite here is a stop — do not push.
+
 ### Default branch, dirty
 
 ```bash
@@ -78,6 +80,8 @@ git commit -m "<message>"
 <test command>
 git push
 ```
+
+A red suite here is a stop — do not push.
 
 ### Detached HEAD
 
