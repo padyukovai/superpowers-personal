@@ -27,9 +27,13 @@ Before you start implementing, you must, in order:
 
 1. Lay out the approaches in a message of their own, and have your
    human partner pick one (see Lay out the approaches).
-2. Write the design doc, short or full (see Size the Work).
-3. Get their approval of that doc.
-4. Invoke the superpowers:writing-plans skill.
+2. Write the design doc and the implementation plan in one pass (see
+   Size the Work). Invoke superpowers:writing-plans for the plan:
+   writing the plan is part of preparing the package, not building.
+3. Present a short combined summary and get one approval or correction
+   covering both documents (see The Combined Package).
+4. After approval, instruct them to compact the chat. Implementation
+   starts only after they compact and send the start line.
 
 If nothing is open when you write your first message and there's one
 sensible way, steps 1 to 3 happen in that message (see Your First
@@ -70,10 +74,10 @@ Move the work forward, with one of these:
   gets built, ask about the one that would change it most; when its
   choices can be named, sketch each concretely, with what it trades off
   and which you'd pick. If nothing like that is open, there's one
-  sensible way: end with the short design itself (the approach, a line on
-  why the others don't fit, and the design in a few lines) and ask them
-  to approve it. Their approval covers the approach and the design: write
-  the short design doc as approved and go on to the plan.
+  sensible way: write the short design and the short plan, then present
+  the combined summary (the approach, a line on why the others don't fit,
+  the design in a few lines, and the plan's key implementation points).
+  Their approval covers both documents.
   Specs are often incomplete, so confirm before you build on one.
 - **They haven't:** one open question, in their own terms, about the
   biggest thing their request leaves unsettled. Say why you're asking:
@@ -211,10 +215,13 @@ message. Once they've accepted, put a mockup next to the description.
 Once you understand what they want and they've picked an approach, say
 how big the work is in plain words. They can override it.
 
-| Size | The design doc |
-|------|----------------|
-| A small change | a short one: what you already covered together, written down |
-| A project | the full written design (below) |
+| Size | The design doc | The plan |
+|------|----------------|----------|
+| A small change | a short one: what you already covered together, written down | a short plan: a few tasks |
+| A project | the full written design (below) | the full plan, with stages |
+
+Both documents are written in the same pass. The plan uses the writing-plans
+header, including its Branch, Base, and Stages fields.
 
 Short or full, the design doc has an **Approaches** part: the two or
 three ways you considered building it, what each trades off, which one
@@ -239,8 +246,8 @@ from without going back to your human partner. Cover:
 - what's left to the builder
 
 For a small change, the short design covers the same points in a line
-or two each and goes straight to your human partner, without the
-builder check.
+or two each, pairs with a short plan, and goes straight to your human
+partner, without the builder check.
 
 **Where it goes:** in a software repo,
 `docs/superpowers/specs/YYYY-MM-DD-<topic>-design.md`, committed.
@@ -266,10 +273,44 @@ calls you made so they can check those while reading. That's the only
 round of questions the check produces. Without a subagent tool, read the
 document as that builder yourself.
 
+## The Combined Package
+
+After the approach is chosen, write the design doc and the implementation
+plan in the same pass. The plan is not a separate approval step: it is the
+other half of the package.
+
+The package is the design doc plus the plan, written before you ask for
+approval. The plan uses the writing-plans header, including its Branch,
+Base, and Stages fields.
+
+Present a short combined summary:
+
+- paths to both documents
+- the feature branch and its base branch
+- the stages and what each one delivers
+- the key implementation decisions
+- the risks or things to watch
+
+Get one approval or correction covering both documents. Corrections go
+into both documents and count as approval, unless your human partner asks
+to review again. A correction that changes the approach returns the work
+to brainstorming.
+
+After approval, give exactly one start line:
+
+```
+Start implementation of `<plan path>` on branch `<branch>`.
+```
+
+Then wait. Do not implement before your human partner compacts the chat
+and sends that line. The plan and design on disk are the durable handoff;
+conversation memory is not.
+
 <HARD-GATE>
-Nothing gets built until your human partner approves the design doc:
-the short one for a small change, the full one for a project.
-Building includes writing product code, scaffolding, installing
+Nothing gets built until your human partner approves the combined
+design+plan package: the short pair for a small change, the full pair for
+a project. Writing the plan is part of preparing the package, not
+building. Building includes writing product code, scaffolding, installing
 dependencies, creating projects, and invoking an implementation skill.
 Reading and exploring are fine.
 
@@ -278,8 +319,9 @@ and the gate goes with it. A spike they said yes to may be built; it
 stays labeled throwaway, and keeping what it produced is a new request
 that comes back through this gate.
 
-After the design doc is approved, the next step is the plan: invoke
-superpowers:writing-plans and no other skill.
+After the package is approved, instruct them to compact the chat. When
+they return with the start line, use superpowers:executing-plans unless
+they explicitly asked for another execution method.
 </HARD-GATE>
 
 ## Red Flags
@@ -290,7 +332,10 @@ superpowers:writing-plans and no other skill.
 | "I'll fill in sensible defaults" | Good. Say them out loud. A default they never heard is one they couldn't reject. |
 | "I've answered their questions, so I'll write the doc" | Lay out the approaches first, in a message of their own (or, when nothing was open from the start, in your first message's short design). |
 | "I should explain the process first" | Ask your question. The process shows itself. |
-| "They said 'sounds good' to the idea" | Approval covers what you showed them. A design doc you haven't written isn't approved. |
+| "I'll get design approval first, then write the plan" | The plan is part of the package. Write both, then ask once. |
+| "I'll ask which execution method they want" | Native is the default. Ask only if they raise it. |
+| "I'll wait for them to ask me to continue" | Give the compact start line and wait for it. |
+| "They said 'sounds good' to the idea" | Approval covers what you showed them. A design doc or plan you haven't written isn't approved. |
 | "The spike works, I'll keep building on it" | Keeping it is a new request. Back through the gate. |
 
 ## Visual Companion
