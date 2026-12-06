@@ -39,9 +39,9 @@ It starts from the moment you fire up your coding agent. As soon as it sees that
 
 Once it's teased a spec out of the conversation, it shows it to you in chunks short enough to actually read and digest. 
 
-After you've signed off on the design, your agent puts together an implementation plan that's clear enough for an enthusiastic junior engineer with poor taste, no judgement, no project context, and an aversion to testing to follow. It emphasizes true red/green TDD, YAGNI (You Aren't Gonna Need It), and DRY. 
+Your agent writes the design and an implementation plan together; the plan is clear enough for an enthusiastic junior engineer with poor taste, no judgement, no project context, and an aversion to testing to follow. It emphasizes true red/green TDD, YAGNI (You Aren't Gonna Need It), and DRY. 
 
-Next up, once you say "go", it launches a *subagent-driven-development* process, having agents work through each engineering task, inspecting and reviewing their work, and continuing forward. It's not uncommon for your agent to work autonomously for a couple hours at a time without deviating from the plan you put together.
+Next up, once you approve the pair and compact the chat, it works through the plan natively on a feature branch, with a fresh review after each stage and a final whole-branch review before merge. It's not uncommon for your agent to work autonomously for a couple hours at a time without deviating from the plan you put together.
 
 There's a bunch more to it, but that's the core of the system. And because the skills trigger automatically, you don't need to do anything special. Your coding agent just has Superpowers.
 
@@ -307,19 +307,19 @@ Restart any active Muse sessions after installing so the `SessionStart` hook tak
 
 ## The Basic Workflow
 
-1. **brainstorming** - Activates before building anything. Draws out what you actually want, and why, through questions that get you describing it, then plays its understanding back for correction. Small changes get agreed in chat; projects get a written design document a builder could plan from.
+1. **brainstorming** - Activates before building anything. Draws out what you actually want, and why, through questions that get you describing it. Then writes the design document and the implementation plan together and asks for one approval covering both.
 
-2. **git-workflow** - Activates after design approval. Works in the current checkout: small changes stay on the current branch (including main), large changes get a feature branch. A worktree is created only when you explicitly ask for one.
+2. **git-workflow** - Activates before implementation. Works in the current checkout: plan work gets a feature branch cut from its base, small ad-hoc changes may stay on the current branch (including main), and a worktree is created only when you explicitly ask for one.
 
-3. **writing-plans** - Activates with approved design. Breaks work into bite-sized tasks (2-5 minutes each). Every task has exact file paths, complete code, verification steps.
+3. **writing-plans** - Writes the plan with its branch, base, and review stages. Breaks work into bite-sized tasks (2-5 minutes each). Every task has exact file paths, complete code, verification steps.
 
-4. **subagent-driven-development** or **executing-plans** - Activates with plan. Either dispatches a fresh subagent per task with a review after each (most thorough), or implements every task inline in the current session with one fresh review of the whole branch at the end (cheapest).
+4. **executing-plans** - Activates with an approved plan. Implements every task natively in the current session and gets a fresh review after each stage plus one final whole-branch review. **subagent-driven-development** is available only when you explicitly ask for per-task subagent review.
 
 5. **test-driven-development** - Activates during implementation. Enforces RED-GREEN-REFACTOR: write failing test, watch it fail, write minimal code, watch it pass, commit. Deletes code written before tests.
 
-6. **requesting-code-review** - Activates between tasks. Reviews against plan, reports issues by severity. Critical issues block progress.
+6. **requesting-code-review** - Activates at stage and final review. Reviews against plan, reports issues by severity. Critical issues block progress.
 
-7. **finishing-a-development-branch** - Activates when tasks complete. Verifies tests, presents options (merge/PR/keep/discard), and reports the final branch state.
+7. **finishing-a-development-branch** - Activates when tasks complete. Verifies tests, merges into the plan's base branch, tests the merged result, deletes the feature branch, and pushes. No integration menu.
 
 **The agent checks for relevant skills before any task.** Mandatory workflows, not suggestions.
 
@@ -351,14 +351,14 @@ Superpowers is built by [Jesse Vincent](https://blog.fsck.com) and the rest of t
 
 **Collaboration** 
 - **brainstorming** - Drawing out intent before building
-- **writing-plans** - Detailed implementation plans
-- **executing-plans** - Inline plan execution: one context, one final review
+- **writing-plans** - Detailed implementation plans with branch, base, and review stages
+- **executing-plans** - Native plan execution: stage reviews plus a final whole-branch review
 - **dispatching-parallel-agents** - Concurrent subagent workflows
 - **requesting-code-review** - Pre-review checklist
 - **receiving-code-review** - Responding to feedback
-- **git-workflow** - Current branch for small changes, feature branch for large ones, worktree only on request
-- **finishing-a-development-branch** - Merge/PR decision workflow
-- **subagent-driven-development** - Fast iteration with two-stage review (spec compliance, then code quality)
+- **git-workflow** - Plan work on a feature branch, small ad-hoc changes on the current branch, worktree only on request
+- **finishing-a-development-branch** - Merge into the base branch, test, delete, and push
+- **subagent-driven-development** - Per-task subagent review, only on explicit request
 
 **Meta**
 - **writing-skills** - Create new skills following best practices (includes testing methodology)

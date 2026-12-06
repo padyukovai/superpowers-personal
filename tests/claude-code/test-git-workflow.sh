@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Static regression checks for the personal git-workflow policy:
-# current branch by default, feature branch for large work, worktree only on
-# explicit request.
+# plan work on a feature branch, small ad-hoc changes on the current branch,
+# worktree only on explicit request.
 
 set -euo pipefail
 
@@ -50,14 +50,18 @@ echo "=== Git Workflow Policy Test ==="
 echo ""
 
 assert_contains "$WORKFLOW_SKILL" "Do not create a worktree on your own." "workflow forbids automatic worktrees"
-assert_contains "$WORKFLOW_SKILL" "Small change → current branch." "workflow allows small changes on the current branch"
-assert_contains "$WORKFLOW_SKILL" "Large change → feature branch." "workflow sends large changes to a feature branch"
+assert_contains "$WORKFLOW_SKILL" "Plan work → feature branch." "workflow sends plan work to a feature branch"
+assert_contains "$WORKFLOW_SKILL" "Create a feature branch before implementation." "workflow creates the feature branch before implementation"
+assert_contains "$WORKFLOW_SKILL" "Small ad-hoc change → current branch." "workflow allows small ad-hoc changes on the current branch"
+assert_contains "$WORKFLOW_SKILL" "Large ad-hoc change → feature branch." "workflow sends large ad-hoc changes to a feature branch"
 assert_contains "$WORKFLOW_SKILL" "Only when your human partner says \"worktree\"" "workflow keeps worktrees behind an explicit request"
 
 assert_not_contains "$EXECUTING_SKILL" "using-git-worktrees" "executing-plans no longer requires the worktree skill"
 assert_not_contains "$SDD_SKILL" "using-git-worktrees" "subagent-driven-development no longer requires the worktree skill"
 assert_not_contains "$PLAN_SKILL" "using-git-worktrees" "writing-plans no longer mentions the worktree skill"
 assert_not_contains "$FINISHING_SKILL" "git worktree remove" "finishing no longer cleans up worktrees"
+assert_not_contains "$EXECUTING_SKILL" "chose inline execution" "executing-plans no longer waits for an inline choice"
+assert_not_contains "$SDD_SKILL" "Partner chose inline" "subagent-driven-development is explicit-request only"
 
 assert_contains "$EXECUTING_SKILL" "superpowers:git-workflow" "executing-plans points at git-workflow"
 assert_contains "$SDD_SKILL" "superpowers:git-workflow" "subagent-driven-development points at git-workflow"

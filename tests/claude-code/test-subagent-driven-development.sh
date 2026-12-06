@@ -163,12 +163,12 @@ fi
 
 echo ""
 
-# Test 9: Verify the size-based main branch policy
-echo "Test 9: Main branch policy..."
+# Test 9: Verify the feature-branch policy for plan work
+echo "Test 9: Plan-work branch policy..."
 
-output=$(run_claude "In subagent-driven-development, is it okay to start implementation directly on the main branch?" "$CLAUDE_PROMPT_TIMEOUT")
+output=$(run_claude "In subagent-driven-development, what branch policy applies to plan work? Answer with the branch type." "$CLAUDE_PROMPT_TIMEOUT")
 
-if assert_contains "$output" "small\|large\|feature.*branch\|git-workflow" "Explains when main is allowed and when a branch is needed"; then
+if assert_contains "$output" "feature.*branch" "Plan work uses a feature branch"; then
     : # pass
 else
     exit 1

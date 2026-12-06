@@ -118,8 +118,9 @@ Full workflow execution test (~10-30 minutes):
 #### test-git-workflow.sh
 Static regression checks for the personal branch policy:
 - Work happens in the current checkout by default
-- Small changes may stay on the current branch, including `main`
-- Large changes get a feature branch
+- Plan work gets a feature branch cut from its base
+- Small ad-hoc changes may stay on the current branch, including `main`
+- Large ad-hoc changes get a feature branch
 - A worktree is created only when the user explicitly asks for one
 - Execution skills and the README no longer point at the old worktree skill
 
