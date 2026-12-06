@@ -99,9 +99,10 @@ digraph process {
 
 Work in the current checkout on the plan's `**Branch:**`, cut from its
 `**Base:**`. If the plan has no `**Base:**`, default to `main`; this fork uses
-`personal`; otherwise use the repository's documented integration branch. Do
-not create a git worktree unless your human partner explicitly asks for one;
-if the harness already placed you in one, stay there.
+`personal`; otherwise use the repository's documented integration branch.
+The branch rule comes from superpowers:git-workflow. Do not create a git
+worktree unless your human partner explicitly asks for one; if the harness
+already placed you in one, stay there.
 
 Conversation memory does not survive compaction. In real sessions,
 controllers that lost their place have re-dispatched entire completed task
