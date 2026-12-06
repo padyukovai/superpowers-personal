@@ -38,6 +38,13 @@ deliverable needs them; split only where a reviewer could meaningfully
 reject one task while approving its neighbor. Each task ends with an
 independently testable deliverable.
 
+## Stage Boundaries
+
+A stage is the smallest range worth a fresh holistic review. Normally about
+five tasks, but group by a coherent deliverable rather than by count. Do
+not split a task's TDD cycle across stages. A small plan may have one stage.
+Stage boundaries are part of the plan so they survive compaction.
+
 ## Step Granularity
 
 **Each step is one action with a checkable result:**
@@ -54,7 +61,7 @@ independently testable deliverable.
 ```markdown
 # [Feature Name] Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans (default) to implement this plan task-by-task. Use superpowers:subagent-driven-development only if the operator explicitly asks for per-task subagent review. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** [One sentence describing what this builds]
 
@@ -65,12 +72,27 @@ independently testable deliverable.
 **Spec:** [path to the spec/design doc this plan implements — the plan
 argues from the spec, so the spec travels with it; executors read both]
 
+**Branch:** `<type>/<short-name>` — the feature branch this plan runs on.
+
+**Base:** `<base-branch>` — the branch this feature branch forks from and
+merges back into. Default `main`; use the repository's integration branch
+when it differs (this fork uses `personal`).
+
 ## Global Constraints
 
 [The spec's project-wide requirements — version floors, dependency limits,
 naming and copy rules, platform requirements — one line each, with exact
 values copied verbatim from the spec. Every task's requirements implicitly
 include this section.]
+
+## Stages
+
+| Stage | Tasks | Deliverable | Review focus |
+|-------|-------|-------------|--------------|
+| 1 | 1-5 | [what this stage ships] | [what the stage reviewer must judge] |
+
+Every task belongs to exactly one stage. A plan small enough for one stage
+still gets the section, with one row.
 
 ## Review Focus
 
@@ -174,29 +196,38 @@ After writing the complete plan, look at the spec with fresh eyes and check the 
 
 If you find issues, fix them inline. No need to re-review — just fix and move on. If you find a spec requirement with no task, add the task.
 
-## Execution Handoff
+## Review and Handoff
 
-After saving and self-reviewing the plan, link it for your human partner
-to read. If they have already explicitly supplied an execution method, ask
-them to review the plan and confirm it captures what they want; wait for that
-review before implementation, then use the preserved method. Otherwise, ask
-them to review the plan and choose an execution method before implementation.
+After saving and self-reviewing the plan, present the combined summary
+described in the brainstorming skill if it has not already been presented:
 
-**When no execution method has already been supplied:**
+- paths to both documents
+- the feature branch and its base branch
+- the stages and what each one delivers
+- the key implementation decisions
+- the risks or things to watch
 
-**"Plan complete and saved to `docs/superpowers/plans/<filename>.md`. Please review the plan. Which execution approach would you prefer?**
+Get one approval or correction covering both documents. When there is no
+design document, treat the supplied spec or requirements as the design and
+present a plan + spec summary; with neither, send the work back to
+brainstorming.
 
-- **Subagent-driven** - A fresh subagent implements each task and a fresh reviewer checks it before the next one starts, then a whole-branch review at the end. Most thorough; costs a fresh context per task and per review.
-- **Native** - I implement every task myself in this session, the way this harness runs work, then one fresh reviewer on the most capable model checks the whole branch. Cheapest and fastest; no independent review until the end. Runs well with a mid-tier session model, since the plan carries the design.
+Native (`executing-plans`) is the default; do not ask which method to use.
+Use subagent-driven development only when the operator explicitly asks for
+per-task subagent review. If the operator already supplied an execution
+method, honor it.
 
-**For this plan I recommend <one of the two>, because <one sentence from the plan: how much the tasks depend on each other's interfaces, how many there are, what a shipped mistake would cost>. Does the plan capture what you want, and which approach should we use?"**
+After approval, give exactly one start line:
 
-**When an execution method has already been supplied:**
+```
+Start implementation of `<plan path>` on branch `<branch>`.
+```
 
-**"Plan complete and saved to `docs/superpowers/plans/<filename>.md`. Please review the plan. Does it capture what you want?"**
+Then wait. Do not start implementation before the operator compacts and
+sends that line.
 
-**If Subagent-driven chosen:**
+**If the operator explicitly asks for subagent-driven:**
 - **REQUIRED SUB-SKILL:** Use superpowers:subagent-driven-development
 
-**If Native chosen:**
+**Otherwise:**
 - **REQUIRED SUB-SKILL:** Use superpowers:executing-plans
