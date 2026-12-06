@@ -26,7 +26,7 @@ from the working tree you're executing in, over the fix range,
 Adjudicate any residual findings as in the fix loop's breaker
 (references/fix-loop.md): park with rulings, or rule on the load-bearing
 ones and ledger what you decided. Only the four things that stop a running
-Plan (top of SKILL.md) stop you here. There is no second fix wave —
+plan (top of SKILL.md) stop you here. There is no second fix wave —
 residual load-bearing findings surface to your human partner in the finish
 report after `finishing-a-development-branch` merges into the base branch
 and pushes.
@@ -42,7 +42,7 @@ took on your human partner's behalf reach them — they read it and rework
 whatever you got wrong. A ruling that dies with the workspace was a decision
 made in secret.
 
-When the final whole-branch review is clean and its fixes are merged,
+When the final whole-branch review is clean and its fixes are committed,
 delete this plan's workspace (`rm -rf <workspace>`) — the git history is
 the record now. Sibling directories belong to other plans; leave them
 alone.

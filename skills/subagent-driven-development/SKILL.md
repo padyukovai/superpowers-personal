@@ -25,10 +25,11 @@ going. A wrong ruling costs rework your human partner can see and undo; a
 session parked on a question costs their whole day and buys nothing.
 
 Four things stop you, and only these: an irreversible or destructive
-operation; a security-sensitive action; an unexpected merge or push, a push
-to a shared branch other than the approved final push of the plan's base
-branch, a deployment, or a publish; and a plan so broken that every path
-forward is a guess. For those, stop and ask.
+operation; a security-sensitive action; a failing test suite or unresolved
+merge conflict at the finish, or an unexpected merge or push, a push to a
+shared branch other than the approved final push of the plan's base branch,
+a deployment, or a publish; and a plan so broken that every path forward is
+a guess. For those, stop and ask.
 
 ## When to Use
 
@@ -100,9 +101,10 @@ digraph process {
 Work in the current checkout on the plan's `**Branch:**`, cut from its
 `**Base:**`. If the plan has no `**Base:**`, default to `main`; this fork uses
 `personal`; otherwise use the repository's documented integration branch.
-The branch rule comes from superpowers:git-workflow. Do not create a git
-worktree unless your human partner explicitly asks for one; if the harness
-already placed you in one, stay there.
+Create or switch to that branch before Task 1; if the harness already placed
+you in a worktree, stay there. The branch rule comes from
+superpowers:git-workflow. Do not create a git worktree unless your human
+partner explicitly asks for one.
 
 Conversation memory does not survive compaction. In real sessions,
 controllers that lost their place have re-dispatched entire completed task
